@@ -1,0 +1,128 @@
+.analysis-card {
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --text-primary: #111827;
+  --text-muted: #6b7280;
+  --surface-subtle: #f9fafb;
+
+  --accent-strength: #16a34a;
+  --accent-strength-bg: #f0fdf4;
+  --accent-weakness: #d97706;
+  --accent-weakness-bg: #fffbeb;
+  --accent-skill: #2563eb;
+  --accent-skill-bg: #eff6ff;
+  --accent-role: #4f46e5;
+  --accent-role-bg: #eef2ff;
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.analysis-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.analysis-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.analysis-card__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-role);
+  background: var(--accent-role-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.analysis-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.analysis-section {
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.analysis-section--strengths {
+  border-left-color: var(--accent-strength);
+}
+
+.analysis-section--weaknesses {
+  border-left-color: var(--accent-weakness);
+}
+
+.analysis-section--skills {
+  border-left-color: var(--accent-skill);
+}
+
+.analysis-section--roles {
+  border-left-color: var(--accent-role);
+}
+
+.analysis-section__title {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.analysis-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.925rem;
+  line-height: 1.45;
+}
+
+.analysis-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.analysis-tag {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-role);
+  background: var(--accent-role-bg);
+  border: 1px solid rgba(79, 70, 229, 0.18);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+
+@media (max-width: 680px) {
+  .analysis-card {
+    padding: 16px;
+  }
+
+  .analysis-card__grid {
+    grid-template-columns: 1fr;
+  }
+}

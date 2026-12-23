@@ -27,7 +27,7 @@ export default function Results() {
     async function fetchData() {
       try {
         const result = await analyzeUser(username); //calls from frontend/src/api/analyze 
-        setData(result); //storing ai given results of github profile
+        setData(result); //response = {profile: data.user,repos: data.repos,analysis: aiAnalysis}
       } catch (err) {
         setError(err.message);
       } finally {
