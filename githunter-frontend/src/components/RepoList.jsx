@@ -1,4 +1,4 @@
-import "./RepoList.css";
+import "../styles/RepoList.css";
 
 export default function RepoList({ repos }) {
   return (

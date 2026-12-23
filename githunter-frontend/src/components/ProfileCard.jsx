@@ -1,4 +1,4 @@
-import "./ProfileCard.css";
+import "../styles/ProfileCard.css";
 
 export default function ProfileCard({ profile }) {
   return (

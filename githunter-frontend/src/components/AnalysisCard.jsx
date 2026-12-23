@@ -1,4 +1,4 @@
-import "./AnalysisCard.css";
+import "../styles/AnalysisCard.css";
 
 export default function AnalysisCard({ analysis }) {
   return (
