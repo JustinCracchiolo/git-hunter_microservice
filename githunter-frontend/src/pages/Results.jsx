@@ -6,7 +6,13 @@ import RepoList from "../components/RepoList";
 import AnalysisCard from "../components/AnalysisCard";
 //----------------------------------------------------------
 
+/* 
+Results page holds the ai generated respone to github profile
+*/
+
 export default function Results() {
+  
+  //getting username
   const [params] = useSearchParams();
   const username = params.get("user");
 
@@ -14,11 +20,14 @@ export default function Results() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  /* 
+  Upon results page loading, make a POST request to backend with github username
+  */
   useEffect(() => {
     async function fetchData() {
       try {
         const result = await analyzeUser(username); //calls from frontend/src/api/analyze 
-        setData(result);
+        setData(result); //storing ai given results of github profile
       } catch (err) {
         setError(err.message);
       } finally {

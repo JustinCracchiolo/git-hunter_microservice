@@ -1,6 +1,9 @@
 import axios from "axios";
 //----------------------------------
-//Get user data from github api
+
+/*
+From github username, get user data from github api
+*/
 
 export async function fetchGitHubProfile(username) {
   try {

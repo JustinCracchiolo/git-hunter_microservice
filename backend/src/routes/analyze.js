@@ -5,6 +5,11 @@ import { analyzeProfile } from "../services/ai.js";
 import { apiError } from "../utils/errors.js";
 //-----------------------------------------------------
 
+/*
+Recieves a POST request containing github username 
+Pulls for Github API and prompts generative AI 
+Returns AI evaulation in JSON format
+*/
 const router = express.Router();
 
 router.post("/", async (req, res) => {
@@ -23,10 +28,10 @@ router.post("/", async (req, res) => {
     }
     */
 
-    // Fetch GitHub data
+    // Fetch GitHub data from GitHub api (backend/services/github.js)
     const data = await fetchGitHubProfile(github_username);
 
-    // AI analysis
+    // AI analysis of github api data (backend/services/ai.js)
     const aiAnalysis = await analyzeProfile(data);
 
     const response = {

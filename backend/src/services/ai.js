@@ -1,33 +1,64 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import dotenv from "dotenv";
+dotenv.config();
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+/* 
+Prompt AI for analysis of Users account
+*/
+
+import { GoogleGenAI, Type } from "@google/genai";
+
+const analysisSchema = {
+  type: Type.OBJECT,
+  properties: {
+    strengths: { type: Type.ARRAY, items: { type: Type.STRING } },
+    weaknesses: { type: Type.ARRAY, items: { type: Type.STRING } },
+    skill_summary: { type: Type.ARRAY, items: { type: Type.STRING } },
+    recommended_roles: { type: Type.ARRAY, items: { type: Type.STRING } },
+  },
+  required: ["strengths", "weaknesses", "skill_summary", "recommended_roles"],
+  propertyOrdering: [
+    "strengths",
+    "weaknesses",
+    "skill_summary",
+    "recommended_roles",
+  ],
+};
 
 export async function analyzeProfile(profileData) {
-    const prompt = `You are an API that ONLY returns valid JSON. 
-                    Do NOT include explanations, markdown, or extra text.
-                    Return a JSON object with the following fields:
-                    {
-                        "strengths": [string],
-                        "weaknesses": [string],
-                        "skill_summary": [string],
-                        "recommended_roles": [string]
-                    }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is missing from environment");
+  }
 
-                    Analyze the GitHub profile data below and fill in the fields.
+  const ai = new GoogleGenAI({ apiKey });
 
-                    GitHub Data:
-                    ${JSON.stringify(profileData)}`
-        ;
-    
-    try {
-        const result = await model.generateContent(prompt);
-        const text = result.response.text();
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: JSON.stringify(profileData),
+      config: {
+        systemInstruction:
+          "You are an AI that analyzes GitHub profiles. Return strict JSON matching the requested schema with no extra commentary.",
+        temperature: 0.3,
+        responseMimeType: "application/json",
+        responseSchema: analysisSchema,
+      },
+    });
 
-        return JSON.parse(text);
-
-    } catch (err) {
-        console.error("AI error:", err);
-        throw new Error("AI analysis failed");
+    const raw = response.text;
+    if (!raw) {
+      throw new Error("Empty response from Gemini");
     }
+
+    return JSON.parse(raw);
+  } catch (err) {
+    console.error("Gemini error:", {
+      status: err?.status,
+      message: err?.message,
+      cause: err?.cause,
+    });
+    throw new Error(err?.message || "AI analysis failed");
+  }
 }
+
+
