@@ -1,8 +1,8 @@
 .analysis-card {
-  --card-bg: #ffffff;
+  --card-bg: #161515;
   --card-border: #e5e7eb;
-  --text-primary: #111827;
-  --text-muted: #6b7280;
+  --text-primary: #18191a;
+  --text-muted: #1b1b1c;
   --surface-subtle: #f9fafb;
 
   --accent-strength: #16a34a;
@@ -38,6 +38,7 @@
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  color: white;
 }
 
 .analysis-card__badge {

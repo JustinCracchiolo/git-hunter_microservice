@@ -22,8 +22,10 @@ router.post("/", async (req, res) => {
   try {
     // Check cache
     const cached = await getCache(github_username);
+
     if (cached) {
-      return res.json(JSON.parse(cached));
+      const payload = typeof cached === "string" ? JSON.parse(cached) : cached;
+      return res.json({ ...payload, cached: true });
     }
 
     // Fetch GitHub data from GitHub api (backend/services/github.js)
