@@ -15,6 +15,10 @@ app.use(cors({
 }));
 //-----------------------------------------------
 //Routes
+//vercel routes
+app.use("/api/analyze", analyzeRoute);
+app.use("/api/health", healthRoute);
+// routes for local clients/tests
 app.use("/analyze", analyzeRoute);
 app.use("/health", healthRoute);
 
