@@ -3,7 +3,7 @@ Make a post request to the backend for AI generated response
 */
 
 export async function analyzeUser(username) {
-  const res = await fetch("http://localhost:3000/analyze", {
+  const res = await fetch("/api/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ github_username: username }),
