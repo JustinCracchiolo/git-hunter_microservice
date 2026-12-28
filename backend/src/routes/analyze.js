@@ -43,7 +43,7 @@ router.post("/", async (req, res) => {
     // Cache result
     await setCache(github_username, response);
 
-    res.json({response, cached: false});
+    res.json({...response, cached: false});
 
   } catch (err) {
     console.error(err);

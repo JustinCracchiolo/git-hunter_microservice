@@ -9,7 +9,7 @@ vi.mock("../services/cache.js");
 vi.mock("../services/github.js");
 vi.mock("../services/ai.js");
 
-describe("POST /analyze", () => {
+describe("POST /api/analyze", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
