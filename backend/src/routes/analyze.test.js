@@ -15,7 +15,7 @@ describe("POST /analyze", () => {
   });
 
   it("returns 400 when github_username is missing", async () => {
-    const res = await request(app).post("/analyze").send({});
+    const res = await request(app).post("/api/analyze").send({});
     expect(res.status).toBe(400);
   });
 
@@ -29,7 +29,7 @@ describe("POST /analyze", () => {
     vi.mocked(cache.getCache).mockResolvedValueOnce(fakePayload);
 
     const res = await request(app)
-      .post("/analyze")
+      .post("/api/analyze")
       .send({ github_username: "Octocat" });
 
     expect(res.status).toBe(200);
@@ -52,7 +52,7 @@ describe("POST /analyze", () => {
     });
 
     const res = await request(app)
-      .post("/analyze")
+      .post("/api/analyze")
       .send({ github_username: "octocat" });
 
     expect(res.status).toBe(200);
